@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Manga O'zbek Taomlari</h1>
+            <p class="subtitle">An'anaviy ta'm va zamonaviy uslub</p>
+        </header>
+
+        <div class="food-grid" id="foodGrid">
+
+        </div>
+    </div>
+
+    <div id="foodModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <div class="modal-info">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <p id="modalDescription" class="modal-description"></p>
+
+                <div class="modal-details">
+                    <div class="detail-item">
+                        <div class="detail-title">Narxi</div>
+                        <div id="modalPrice" class="detail-value"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-title">Tayyorlash vaqti</div>
+                        <div id="modalTime" class="detail-value"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-title">Qiyinchilik</div>
+                        <div id="modalDifficulty" class="detail-value"></div>
+                    </div>
+                </div>
+
+                <div class="order-form">
+                    <h3 class="form-title">Buyurtma berish</h3>
+                    <form id="orderForm">
+                        <div class="form-group">
+                            <label class="form-label" for="customerName">Ismingiz</label>
+                            <input type="text" id="customerName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="customerPhone">Telefon raqamingiz</label>
+                            <input type="tel" id="customerPhone" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="orderQuantity">Miqdor</label>
+                            <input type="number" id="orderQuantity" class="form-input" value="1" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="orderAddress">Manzil</label>
+                            <input type="text" id="orderAddress" class="form-input" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Buyurtma berish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025  O'zbek Taomlari. </p>
+    </footer>
+
+    <script>
+
+        const foods = [
+            {
+                id: 1,
+                name: "Osh",
+                image: "https://avatars.mds.yandex.net/i?id=8d8b02ae3700a383cb1f06fefeba907a_l-10455853-images-thumbs&n=13",
+                description: "O'zbekistonning milliy taomi. Go'sht, sabzavotlar va maxsus urug'li guruchdan tayyorlanadi. Har bir viloyatda o'ziga xos uslubda pishiriladi.",
+                price: "35,000 so'm",
+                time: "2 soat",
+                difficulty: "O'rta"
+            },
+            {
+                id: 2,
+                name: "Manti",
+                image: "https://avatars.mds.yandex.net/i?id=9a013764297beda4be0df4f6d9a681c1_l-10021306-images-thumbs&n=13",
+                description: "Xamir qobig'ida go'sht va piyozdan tayyorlanadigan an'anaviy taom. Ko'pincha qaymoq yoki smetana bilan dasturxonga tortiladi.",
+                price: "25,000 so'm",
+                time: "1.5 soat",
+                difficulty: "Oson"
+            },
+            {
+                id: 3,
+                name: "Lag'mon",
+                image: "https://avatars.mds.yandex.net/get-entity_search/63109/729005698/S600xU_2x",
+                description: "Qo'lda yoki mashinada tayyorlangan xamirdan qilingan uzun sho'rva. Go'sht va ko'plab sabzavotlar bilan birga pishiriladi.",
+                price: "28,000 so'm",
+                time: "1 soat",
+                difficulty: "O'rta"
+            },
+            {
+                id: 4,
+                name: "Somsa",
+                image: "https://avatars.mds.yandex.net/get-entity_search/2102351/1202190619/S600xU_2x",
+                description: "Xamir qobig'ida go'sht, kartoshka yoki sabzavotlar bilan tayyorlanadigan pishiriq. Tandirda pishirilgani eng mazali hisoblanadi.",
+                price: "8,000 so'm",
+                time: "45 daqiqa",
+                difficulty: "Oson"
+            },
+            {
+                id: 5,
+                name: "Chuchvara",
+                image: "https://avatars.mds.yandex.net/get-entity_search/2362199/827619641/S600xU_2x",
+                description: "Mayda kvadrat xamir qobig'ida go'sht qiymasi bilan tayyorlanadigan taom. Sho'rva yoki qaymoq bilan dasturxonga tortiladi.",
+                price: "22,000 so'm",
+                time: "1 soat",
+                difficulty: "Oson"
+            },
+            {
+                id: 6,
+                name: "Shashlik",
+                image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+                description: "Qiyma yoki bo'lak go'shtdan tayyorlanib, mangalda pishiriladi. Ko'pincha piyoz va non bilan birga dasturxonga tortiladi.",
+                price: "15,000 so'm",
+                time: "30 daqiqa",
+                difficulty: "Oson"
+            }
+        ];
+
+       
+        const foodGrid = document.getElementById('foodGrid');
+
+        foods.forEach(food => {
+            const card = document.createElement('div');
+            card.className = 'food-card';
+            card.innerHTML = `
+                <img src="${food.image}" alt="${food.name}" class="food-image">
+                <div class="food-info">
+                    <h3 class="food-title">${food.name}</h3>
+                    <p class="food-description">${food.description.substring(0, 100)}...</p>
+                    <div class="food-price">${food.price}</div>
+                    <button class="order-btn" data-id="${food.id}">Batafsil ma'lumot</button>
+                </div>
+            `;
+            foodGrid.appendChild(card);
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('foodModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalTime = document.getElementById('modalTime');
+        const modalDifficulty = document.getElementById('modalDifficulty');
+        const orderForm = document.getElementById('orderForm');
+
+        // Open modal when food card is clicked
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('order-btn')) {
+                const foodId = parseInt(e.target.getAttribute('data-id'));
+                const food = foods.find(f => f.id === foodId);
+
+                if (food) {
+                    modalImage.src = food.image;
+                    modalImage.alt = food.name;
+                    modalTitle.textContent = food.name;
+                    modalDescription.textContent = food.description;
+                    modalPrice.textContent = food.price;
+                    modalTime.textContent = food.time;
+                    modalDifficulty.textContent = food.difficulty;
+
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+        });
+
+        // Close modal
+        closeBtn.addEventListener('click', function () {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Handle order form submission
+        orderForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const orderQuantity = document.getElementById('orderQuantity').value;
+            const orderAddress = document.getElementById('orderAddress').value;
+
+            // In a real application, you would send this data to a server
+            alert(`Rahmat, ${customerName}! Sizning ${orderQuantity} ta ${modalTitle.textContent} buyurtmangiz qabul qilindi. Tez orada ${customerPhone} raqamiga aloqaga chiqamiz.`);
+
+            // Reset form and close modal
+            orderForm.reset();
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+    </script>
+</body>
+
+</html>
